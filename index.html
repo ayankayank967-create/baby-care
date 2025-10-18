@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyCare - Layanan Pengukuran Stunting Gratis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffe66d;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '👶';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .promo-badge {
+            background: #ffe66d;
+            color: #333;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button {
+            background: white;
+            color: #4facfe;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #4facfe;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Stunting */
+        .about-stunting {
+            background: #f8f9fa;
+        }
+
+        .stunting-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .stunting-text {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .stunting-text h3 {
+            color: #4facfe;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stunting-text ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .stunting-text ul li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .stunting-text ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4facfe;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .stunting-illustration {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .stunting-illustration i {
+            font-size: 8rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stunting-illustration h4 {
+            font-size: 1.5rem;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #4facfe;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #4facfe;
+        }
+
+        .service-card i {
+            font-size: 4rem;
+            color: #4facfe;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Indicators */
+        .indicators {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6f0 100%);
+        }
+
+        .indicator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .indicator-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b9d;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .indicator-item h4 {
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .indicator-item p {
+            color: #666;
+        }
+
+        /* Expert Section */
+        .expert-section {
+            background: #f8f9fa;
+        }
+
+        .expert-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .expert-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 3rem;
+            text-align: center;
+            color: white;
+        }
+
+        .expert-avatar {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #4facfe;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .expert-info {
+            padding: 3rem;
+        }
+
+        .expert-info h3 {
+            color: #4facfe;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .expert-info .degree {
+            text-align: center;
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .expertise-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .expertise-list li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .expertise-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Booking Form */
+        .booking {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .booking .section-title {
+            color: white;
+        }
+
+        .booking .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .booking .section-title::after {
+            background: white;
+        }
+
+        .booking-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Tips Section */
+        .tips {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6cc 100%);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tip-card .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            color: #ff9800;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .tip-card ul {
+            list-style: none;
+            color: #666;
+        }
+
+        .tip-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tip-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #4facfe;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-section a:hover {
+            color: #4facfe;
+        }
+
+        .social-links {
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: #4facfe;
+            transform: translateY(-5px);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #4facfe;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stunting-info {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-baby"></i>
+                <span>BabyCare</span>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang Stunting</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#expert">Tenaga Ahli</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#booking">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>👶 Selamat Datang di BabyCare</h1>
+            <p>Layanan Pengukuran & Pencegahan Stunting untuk Buah Hati Anda</p>
+            <div class="promo-badge">
+                🎉 LAYANAN PENGUKURAN GRATIS!
+            </div>
+            <br>
+            <a href="#booking" class="cta-button">
+                <i class="fas fa-calendar-check"></i> Booking Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- About Stunting -->
+    <section id="about" class="about-stunting">
+        <h2 class="section-title">Apa Itu Stunting?</h2>
+        <p class="section-subtitle">Memahami stunting untuk masa depan anak yang lebih baik</p>
+        
+        <div class="stunting-info">
+            <div class="stunting-text">
+                <h3>Definisi Stunting</h3>
+                <p>
+                    Stunting adalah kondisi gagal tumbuh pada anak akibat kekurangan gizi kronis, 
+                    terutama dalam 1000 hari pertama kehidupan (sejak masa kehamilan hingga usia 2 tahun).
+                </p>
+                <h3 style="margin-top: 2rem;">Dampak Stunting:</h3>
+                <ul>
+                    <li>Perkembangan otak terhambat</li>
+                    <li>Kecerdasan menurun</li>
+                    <li>Gangguan pertumbuhan fisik</li>
+                    <li>Sistem kekebalan tubuh lemah</li>
+                    <li>Risiko penyakit degeneratif di masa depan</li>
+                </ul>
+            </div>
+            <div class="stunting-illustration">
+                <i class="fas fa-chart-line"></i>
+                <h4>Deteksi Dini = Pencegahan Lebih Baik</h4>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">24.4%</div>
+                <div class="label">Prevalensi Stunting di Indonesia (2021)</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">1000</div>
+                <div class="label">Hari Pertama Kehidupan yang Kritis</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">Dapat Dicegah dengan Nutrisi Tepat</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <h2 class="section-title">Layanan Kami</h2>
+        <p class="section-subtitle">Layanan komprehensif untuk kesehatan tumbuh kembang anak</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-ruler-vertical"></i>
+                <h3>Pengukuran Tinggi Badan</h3>
+                <p>Pengukuran tinggi badan sesuai standar WHO untuk mendeteksi stunting secara akurat</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-weight"></i>
+                <h3>Pengukuran Berat Badan</h3>
+                <p>Monitoring berat badan untuk memastikan pertumbuhan anak sesuai usianya</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-brain"></i>
+                <h3>Skrining Perkembangan</h3>
+                <p>Evaluasi perkembangan kognitif dan motorik anak secara menyeluruh</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-apple-alt"></i>
+                <h3>Konsultasi Gizi</h3>
+                <p>Panduan nutrisi yang tepat untuk optimalisasi tumbuh kembang anak</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Pemantauan Berkala</h3>
+                <p>Monitoring rutin untuk memastikan anak tumbuh dengan optimal</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-book-medical"></i>
+                <h3>Edukasi Orang Tua</h3>
+                <p>Workshop dan konseling untuk orang tua tentang pencegahan stunting</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicators -->
+    <section id="indicators" class="indicators">
+        <h2 class="section-title">Tanda-Tanda Stunting</h2>
+        <p class="section-subtitle">Kenali gejala stunting sejak dini</p>
+        
+        <div class="indicator-grid">
+            <div class="indicator-item">
+                <h4><i class="fas fa-child"></i> Pertumbuhan Terlambat</h4>
+                <p>Tinggi badan anak lebih pendek dibanding anak seusianya</p>
+            </div>
+            <div class="indicator-item">
+                <h4><i class="fas fa-user-clock"></i> Perkembangan Terhambat</h4>
+                <p>Keterlambatan dalam kemampuan motorik dan kognitif</p>
+            </div>
+            <div class="indicator-item">
+                <h4><i class="fas fa-sad-tear"></i> Wajah Terlihat Lebih Muda</h4>
+                <p>Penampilan wajah tidak sesuai dengan usianya</p>
+            </div>
+            <div class="indicator-item">
+                <h4><i class="fas fa-weight"></i> Berat Badan Tidak Naik</h4>
+                <p>Pertumbuhan berat badan stagnan atau tidak optimal</p>
+            </div>
+            <div class="indicator-item">
+                <h4><i class="fas fa-shield-virus"></i> Mudah Sakit</h4>
+                <p>Sistem imun lemah sehingga rentan terhadap penyakit</p>
+            </div>
+            <div class="indicator-item">
+                <h4><i class="fas fa-tooth"></i> Pertumbuhan Gigi Terlambat</h4>
+                <p>Gigi tumbuh lebih lambat dari anak seusianya</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Section -->
+    <section id="expert" class="expert-section">
+        <h2 class="section-title">Tenaga Ahli Kami</h2>
+        <p class="section-subtitle">Dipercaya oleh ahli kesehatan masyarakat berpengalaman</p>
+        
+        <div class="expert-container">
+            <div class="expert-header">
+                <div class="expert-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">M. Qadri Al Qifar</h2>
+                <p style="font-size: 1.3rem; opacity: 0.9;">S.K.M</p>
+            </div>
+            <div class="expert-info">
+                <h3>Profil Profesional</h3>
+                <p class="degree">Sarjana Kesehatan Masyarakat</p>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 2rem;">
+                    Berpengalaman dalam bidang kesehatan masyarakat dengan fokus khusus pada 
+                    kesehatan ibu dan anak. Memiliki kompetensi dalam deteksi dini stunting, 
+                    edukasi gizi, dan program pencegahan stunting berbasis masyarakat.
+                </p>
+                
+                <h4 style="color: #4facfe; margin-bottom: 1rem;">Keahlian:</h4>
+                <ul class="expertise-list">
+                    <li>Pengukuran Antropometri Anak</li>
+                    <li>Deteksi & Pencegahan Stunting</li>
+                    <li>Konseling Gizi Ibu & Anak</li>
+                    <li>Program Kesehatan Masyarakat</li>
+                    <li>Edukasi 1000 Hari Pertama Kehidupan</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="tips">
+        <h2 class="section-title">Tips Pencegahan Stunting</h2>
+        <p class="section-subtitle">Langkah praktis untuk mencegah stunting pada anak</p>
+        
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">🤰</div>
+                <h4>Masa Kehamilan</h4>
+                <ul>
+                    <li>Konsumsi makanan bergizi seimbang</li>
+                    <li>Minum tablet tambah darah</li>
+                    <li>Pemeriksaan kehamilan rutin</li>
+                    <li>Istirahat yang cukup</li>
+                    <li>Hindari stress berlebihan</li>
+                </ul>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🍼</div>
+                <h4>0-6 Bulan</h4>
+                <ul>
+                    <li>ASI Eksklusif tanpa tambahan apapun</li>
+                    <li>Posisi menyusui yang benar</li>
+                    <li>Pemantauan tumbuh kembang rutin</li>
+                    <li>Imunisasi lengkap sesuai jadwal</li>
+                    <li>Jaga kebersihan ibu dan bayi</li>
+                </ul>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🥣</div>
+                <h4>6-24 Bulan</h4>
+                <ul>
+                    <li>Berikan MPASI bergizi lengkap</li>
+                    <li>Lanjutkan ASI hingga 2 tahun</li>
+                    <li>Protein hewani setiap hari</li>
+                    <li>Sayur dan buah bervariasi</li>
+                    <li>Pantau berat dan tinggi badan</li>
+                </ul>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🏃</div>
+                <h4>Pola Hidup Sehat</h4>
+                <ul>
+                    <li>Lingkungan bersih dan sehat</li>
+                    <li>Air bersih untuk minum dan masak</li>
+                    <li>Cuci tangan pakai sabun</li>
+                    <li>Sanitasi yang baik</li>
+                    <li>Aktivitas fisik sesuai usia</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <h2 class="section-title">Booking Pengukuran Stunting</h2>
+        <p class="section-subtitle">Daftar sekarang untuk pemeriksaan GRATIS!</p>
+        
+        <div class="booking-form">
+            <div class="success-message" id="successMessage">
+                ✅ Booking berhasil! Tim kami akan menghubungi Anda segera.
+            </div>
+            <form id="bookingForm" onsubmit="handleSubmit(event)">
+                <h3 style="color: #4facfe; margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-clipboard-list"></i> Form Pendaftaran
+                </h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parentName">Nama Orang Tua *</label>
+                        <input type="text" id="parentName" required placeholder="Nama lengkap orang tua">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Nomor WhatsApp *</label>
+                        <input type="tel" id="phone" required placeholder="08xxxxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="childName">Nama Anak *</label>
+                        <input type="text" id="childName" required placeholder="Nama lengkap anak">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Jenis Kelamin *</label>
+                        <select id="gender" required>
+                            <option value="">-- Pilih --</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="birthDate">Tanggal Lahir Anak *</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Usia Anak (bulan) *</label>
+                        <input type="number" id="age" required min="0" max="60" placeholder="Contoh: 18">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="email@contoh.com (opsional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap *</label>
+                    <textarea id="address" rows="3" required placeholder="Alamat lengkap untuk kunjungan"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredDate">Tanggal Kunjungan *</label>
+                    <input type="date" id="preferredDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredTime">Waktu Kunjungan *</label>
+                    <select id="preferredTime" required>
+                        <option value="">-- Pilih Waktu --</option>
+                        <option value="08:00 - 10:00">08:00 - 10:00</option>
+                        <option value="10:00 - 12:00">10:00 - 12:00</option>
+                        <option value="13:00 - 15:00">13:00 - 15:00</option>
+                        <option value="15:00 - 17:00">15:00 - 17:00</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan Tambahan</label>
+                    <textarea id="notes" rows="3" placeholder="Ada yang ingin disampaikan? (opsional)"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h4><i class="fas fa-baby"></i> BabyCare</h4>
+                    <p>Bersama mencegah stunting untuk generasi Indonesia yang lebih sehat dan cerdas.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak Kami</h4>
+                    <p><i class="fas fa-phone"></i> Hotline: 0800-BABYCARE</p>
+                    <p><i class="fas fa-envelope"></i> info@babycare.id</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Jam Layanan</h4>
+                    <p>Senin - Jumat: 08:00 - 17:00</p>
+                    <p>Sabtu: 08:00 - 13:00</p>
+                    <p>Minggu & Libur: Tutup</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #444;">
+                &copy; 2024 BabyCare. All Rights Reserved.<br>
+                <small>Layanan pengukuran stunting gratis untuk seluruh Indonesia</small>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Calculate Age from Birth Date
+        document.getElementById('birthDate').addEventListener('change', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            const months = (today.getFullYear() - birthDate.getFullYear()) * 12 + 
+                          (today.getMonth() - birthDate.getMonth());
+            document.getElementById('age').value = Math.max(0, months);
+        });
+
+        // Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const formData = {
+                parentName: document.getElementById('parentName').value,
+                phone: document.getElementById('phone').value,
+                childName: document.getElementById('childName').value,
+                gender: document.getElementById('gender').value,
+                birthDate: document.getElementById('birthDate').value,
+                age: document.getElementById('age').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                preferredDate: document.getElementById('preferredDate').value,
+                preferredTime: document.getElementById('preferredTime').value,
+                notes: document.getElementById('notes').value
+            };
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Reset form
+            document.getElementById('bookingForm').reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Log data (In production, send to backend)
+            console.log('Booking Data:', formData);
+
+            // Optional: Send WhatsApp message
+            const waMessage = `Halo BabyCare! Saya ingin mendaftar pengukuran stunting:\n\n` +
+                            `Nama Orang Tua: ${formData.parentName}\n` +
+                            `Nama Anak: ${formData.childName}\n` +
+                            `Usia: ${formData.age} bulan\n` +
+                            `Tanggal: ${formData.preferredDate}\n` +
+                            `Waktu: ${formData.preferredTime}`;
+            // window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(waMessage)}`);
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+
+        // Set maximum birth date to today
+        document.getElementById('birthDate').setAttribute('max', today);
+
+        // Active navigation on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
